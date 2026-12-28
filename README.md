@@ -1,22 +1,51 @@
+<p align="center">
+  <img src="docs/banner.svg" width="900" alt="BetaSapiens — Le quotidien scolaire sur Android">
+</p>
+
 # BetaSapiens Android
 
-Application Android **tierce, indépendante et non officielle** pour consulter les notes, les devoirs et l’emploi du temps de son propre compte ÉcoleDirecte. **En développement**, elle est proposée à titre expérimental, sans garantie de disponibilité ni d’exactitude. Utilisation à vos risques et périls, dans les limites prévues par la loi. Pour une information scolaire importante, vérifiez toujours dans ÉcoleDirecte.
+**Le prochain cours, le devoir à rendre et les dernières notes, au même endroit.** BetaSapiens est une application Android indépendante et non officielle pour les élèves qui utilisent ÉcoleDirecte.
 
-BetaSapiens est un projet de Nathan White, développé avec **Claude (Anthropic), via Claude Code**. BetaSapiens n’est ni éditée, ni approuvée, ni maintenue par ÉcoleDirecte, Aplim ou un établissement scolaire. Anthropic n’est pas l’éditeur de l’application.
+[**Télécharger l’APK signé**](https://github.com/Sudo-Nathan-Linux/BetaSapiens-Android-Modern-Unofficial-Ecole-Direct-App/releases/tag/v1.1.5) · [Voir l’application](#aperçu) · [Voir la feuille de route](#en-développement)
 
-## Télécharger et installer
+**Android 8.0+** · **Préversion 1.1.5** · **Jetpack Compose**
 
-- Android **8.0 ou plus**. Télécharger uniquement l’APK signé joint à la version souhaitée dans [GitHub Releases](../../releases). Aucun APK de test, bundle AAB ou serveur n’est distribué comme fichier de release.
-- Installer l’APK téléchargé. Pour mettre à jour une version signée par la même clé, installer par-dessus **sans désinstaller**. En cas de signature incompatible, ne désinstallez pas sans avoir sauvegardé ce que vous souhaitez conserver.
-- Connectez-vous uniquement avec un compte que vous êtes autorisé à utiliser. BetaSapiens ne crée pas de compte séparé. « Rester connecté » dépend d’un accès d’appareil émis par ÉcoleDirecte ; une reconnexion peut rester nécessaire.
+## Aperçu
+
+<p align="center">
+  <a href="docs/screenshots/planning.webp"><img src="docs/screenshots/planning.webp" width="245" alt="Emploi du temps : grille hebdomadaire, matières colorées et horaires"></a>
+  <a href="docs/screenshots/devoirs.webp"><img src="docs/screenshots/devoirs.webp" width="245" alt="Devoirs : échéances, filtres et état d’avancement"></a>
+  <a href="docs/screenshots/reglages-planning.webp"><img src="docs/screenshots/reglages-planning.webp" width="245" alt="Réglages du planning : vue par défaut, densité des créneaux et taille des cartes"></a>
+</p>
+
+*De gauche à droite : planning, devoirs et réglages du planning. Captures de l’application Android avec des données fictives.*
 
 ## Fonctionnalités
 
-- Notes, moyennes et simulations locales, devoirs et suivi personnel, agenda scolaire jour/semaine, rappels et widgets.
-- Connexion Android directe en HTTPS à `api.ecoledirecte.com`, sans relais BetaSapiens. Ce dépôt ne contient que l’application Android ; il ne publie aucun site, passerelle, infrastructure ni donnée d’élève.
-- Base scolaire locale chiffrée ; les widgets et rappels utilisent aussi des copies locales distinctes. L’IA externe est facultative et désactivée par défaut. Le texte de la demande et son destinataire s’affichent avant confirmation. Voir [Confidentialité](PRIVACY.md) avant de l’utiliser.
+- **Emploi du temps** — passe de la vue jour à la vue semaine pour retrouver tes cours, tes salles et les changements d’horaires.
+- **Devoirs** — retrouve une échéance par matière ou par recherche et organise ton avancement avec des statuts, notes personnelles et sous-tâches. Ce suivi reste dans BetaSapiens.
+- **Notes et moyennes** — consulte tes résultats par matière, visualise leur évolution et simule l’effet d’une prochaine note sans modifier tes résultats officiels.
+- **Organisation personnelle** — retrouve les tâches et les cours de la journée, et fixe-toi des objectifs de moyenne.
+- **Widgets et rappels** — garde le prochain cours, les devoirs ou un résumé à portée de main. Les rappels sont configurables.
+- **Apparence** — choisis le thème clair ou sombre, les couleurs et la densité du planning.
+- **IA facultative** — demande une synthèse ou une suggestion de planning. L’option est désactivée par défaut ; le texte et son destinataire s’affichent avant l’envoi.
 
-## Compiler ou contribuer
+## En développement
+
+- **Rester connecté plus longtemps** — le renouvellement automatique est en cours de fiabilisation. Si ÉcoleDirecte ne fournit pas d’accès d’appareil, il faut encore se reconnecter manuellement.
+- **Mieux reprendre après une perte de réseau** — améliorer la reprise des synchronisations et rendre plus clair ce qui a été actualisé ou reste en cache.
+- **Mode démo sans compte** — piste pour découvrir l’application avant de se connecter. Les données fictives visibles ci-dessus ne sont pour l’instant accessibles que dans la version de développement.
+
+BetaSapiens ne gère pas la messagerie ni l’espace documentaire d’ÉcoleDirecte. Ce dépôt concerne uniquement **Android**.
+
+## Installation
+
+1. Ouvre la [préversion 1.1.5](https://github.com/Sudo-Nathan-Linux/BetaSapiens-Android-Modern-Unofficial-Ecole-Direct-App/releases/tag/v1.1.5) et télécharge `BetaSapiens-1.1.5.apk` dans **Assets**.
+2. Ouvre l’APK sur Android. Si tu as déjà installé une version signée avec la même clé, installe la mise à jour par-dessus, sans désinstaller.
+3. Connecte-toi avec ton compte ÉcoleDirecte autorisé. Aucun compte BetaSapiens séparé n’est nécessaire.
+
+<details>
+<summary><strong>Compiler et tester le projet</strong></summary>
 
 Prérequis : JDK 17 ou 21, SDK Android 35 et outils de plateforme Android. Le wrapper utilise Gradle 8.9.
 
@@ -25,10 +54,16 @@ export ANDROID_HOME=/chemin/vers/Android/Sdk
 ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
 ```
 
-Sous Windows, utiliser `gradlew.bat`. L’APK de développement est dans `app/build/outputs/apk/debug/` et utilise une clé de développement locale. Il n’est pas une mise à jour de l’APK distribué. Les tests de session utilisent des réponses synthétiques ; ils ne prouvent pas le renouvellement sur un compte réel. La clé de publication ne fait pas partie du dépôt.
+Sous Windows, utilise `gradlew.bat`. L’APK de développement est dans `app/build/outputs/apk/debug/` et ne peut pas remplacer l’APK de release s’il est signé avec une autre clé. Les tests de session utilisent des réponses fictives.
 
-Structure : `app/src/main` contient le code et les ressources Android, `app/src/test` les tests JVM, `app/src/debug` le banc d’essai visuel à données synthétiques exclu de la release, `app/schemas` les schémas de la base locale.
+- `app/src/main` : écrans, ressources et intégrations Android.
+- `app/src/test` : tests JVM.
+- `app/src/debug` : aperçu de l’app sans compte, exclu de la release.
 
-## Marques, droits et signalements
+</details>
 
-Les noms ÉcoleDirecte et Aplim ne servent qu’à identifier le service compatible. Consultez [les mentions de distribution](LEGAL.md) et [les licences tierces](THIRD_PARTY_NOTICES.md). Pour signaler un problème, ne joignez jamais d’identifiant, mot de passe, jeton, réponse de vérification, capture ou donnée scolaire à un ticket public. Voir [Signalement de sécurité](SECURITY.md).
+## À propos
+
+Projet de **Nathan White**, réalisé avec **Claude Code (Anthropic)**. L’application se connecte directement à ÉcoleDirecte en HTTPS, sans relais BetaSapiens. Ce projet en développement n’est ni affilié à ÉcoleDirecte ou Aplim, ni approuvé par eux. Utilise-le à tes risques et périls, dans les limites prévues par la loi ; pour une information scolaire importante, vérifie dans ÉcoleDirecte.
+
+[Confidentialité](PRIVACY.md) · [Mentions légales](LEGAL.md) · [Licences tierces](THIRD_PARTY_NOTICES.md) · [Signaler un problème de sécurité](SECURITY.md)
