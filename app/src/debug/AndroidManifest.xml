@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Debug-only screenshot harness. This source set is never merged into the release build, so the
+    activity below cannot ship: it exists to render the planner screens with sample data during QA.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".debug.PlannerPreviewActivity"
+            android:exported="true"
+            android:label="BetaSapiens QA"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|density|fontScale|uiMode|smallestScreenSize" />
+    </application>
+</manifest>

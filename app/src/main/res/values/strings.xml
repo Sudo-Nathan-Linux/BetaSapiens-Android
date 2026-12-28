@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">BetaSapiens</string>
+    <string name="widget_next_course_loading">Prochain cours…</string>
+    <string name="widget_desc_next_course">Prochain cours : horaire, matière et salle</string>
+    <string name="widget_desc_next_homework">Prochain devoir encore à rendre</string>
+    <string name="widget_desc_today">Résumé du jour : cours restants et devoirs à rendre</string>
+    <string name="widget_desc_grades">Moyenne générale et dernière note synchronisée</string>
+    <string name="widget_desc_dashboard">Tableau de bord compact : cours, devoirs et moyenne</string>
+</resources>
